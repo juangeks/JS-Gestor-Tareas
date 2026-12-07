@@ -1,7 +1,7 @@
 /* === IMPORTACIONES === */
 import { hoy } from "./lib/fechas";
 import { createText, removeNodes } from "./lib/dom";
-import './app/tabla';
+import rellenarTabla from './app/tabla';
 
 /* === ELEMENTOS DEL DOM === */
 const fecha = document.getElementById('fecha');

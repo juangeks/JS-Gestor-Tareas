@@ -36,5 +36,36 @@ export function hoy(tipo="fecha")
 export function calcularEdad(fecha)
 {
     let arrayFecha = fecha.split('-');
-    let nacimiento = new Date(arrayFecha[0], arrayFecha[1]-1, arrayFecha[2])
+    let nacimiento = new Date(arrayFecha[0], arrayFecha[1]-1, arrayFecha[2]);
+    let hoy = new Date();
+
+    /* Calculo la edad en bruto */
+    let edad = hoy.getFullYear() - nacimiento.getFullYear();
+
+    if(hoy.getMonth() < nacimiento.getMonth())
+        edad--;
+
+    if(hoy.getDay() < nacimiento.getDay())
+        edad--;
+
+    return edad;
+}
+
+
+export function contarDias(fecha1, fecha2)
+{
+    
+}
+
+function obtenerDate(fecha)
+{
+    let resul = new Date();
+
+    if(/[\-]/g.test(fecha))
+    {   
+        let arrayFecha = fecha.split('-');
+        resul = new Date(arrayFecha[0], arrayFecha[1]-1, arrayFecha[2]);
+    }
+
+    return resul;
 }
