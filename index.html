@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas del Equipo</title>
+    <link rel="stylesheet" href="./src/css/style.css">
+    <script type="module" src="./src/js/app.js"></script>
+</head>
+<body>
+
+    <!-- ===== 3.1 CABECERA ===== -->
+    <header id="cabecera">
+        <div id="reloj">
+            <span id="fecha"></span> ·
+            <span id="hora"></span>
+            <small id="fin-anio"></small>
+        </div>
+        <nav>
+            <a href="#listado">Listado</a>
+            <a href="#ficha">Ficha</a>
+            <a href="#tablero">Tablero</a>
+            <a href="#estadisticas">Estadísticas</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ===== 3.2 LISTADO ===== -->
+        <section id="listado">
+            <h2>Listado de tareas</h2>
+
+            <div id="controles">
+                <input type="text" id="buscador" placeholder="Buscar por tarea, responsable o email (mín. 3 letras)...">
+
+                <select id="filtro-etiqueta">
+                    <option value="todas">Todas las etiquetas</option>
+                    <option value="frontend">frontend</option>
+                    <option value="backend">backend</option>
+                    <option value="diseño">diseño</option>
+                    <option value="testing">testing</option>
+                    <option value="docs">docs</option>
+                    <option value="devops">devops</option>
+                </select>
+
+                <select id="filtro-prioridad">
+                    <option value="todas">Todas las prioridades</option>
+                    <option value="alta">Alta</option>
+                    <option value="media">Media</option>
+                    <option value="baja">Baja</option>
+                </select>
+
+                <select id="orden">
+                    <option value="defecto">Ordenar por...</option>
+                    <option value="titulo">Tarea (A-Z)</option>
+                    <option value="responsable">Responsable</option>
+                    <option value="limite">Fecha límite más próxima</option>
+                    <option value="horas">Más horas primero</option>
+                </select>
+
+                <button type="button" id="btn-pantalla">Pantalla completa</button>
+                <button type="button" id="btn-nueva">Nueva tarea</button>
+            </div>
+
+            <div id="contenedor-tabla">
+                <table id="tabla">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Tarea</th>
+                            <th>Responsable</th>
+                            <th>Email</th>
+                            <th>Límite</th>
+                            <th>Prioridad</th>
+                            <th>Horas</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla"></tbody>
+                </table>
+                <p id="sin-resultados" class="oculto">No hay tareas que coincidan.</p>
+            </div>
+        </section>
+
+        <!-- ===== 3.3 FICHA ===== -->
+        <section id="ficha">
+            <h2>Ficha de tarea</h2>
+            <div id="busqueda-ficha">
+                <input type="text" id="id-ficha" placeholder="Introduce el id (ej: TAR-0003)">
+                <button type="button" id="btn-ficha">Buscar ficha</button>
+            </div>
+            <div id="resultado-ficha"></div>
+        </section>
+
+        <!-- ===== 3.5 TABLERO ===== -->
+        <section id="tablero">
+            <h2>Tablero</h2>
+            <p>Arrastra las tarjetas entre columnas para cambiar su estado.</p>
+            <p id="aviso-tablero" class="oculto"></p>
+
+            <div id="columnas">
+                <article class="columna" id="col-pendiente">
+                    <h3>Pendiente <span id="cont-pendiente">0</span></h3>
+                    <div class="lista" id="lista-pendiente"></div>
+                </article>
+
+                <article class="columna" id="col-curso">
+                    <h3>En curso <span id="cont-curso">0</span></h3>
+                    <div class="lista" id="lista-curso"></div>
+                </article>
+
+                <article class="columna" id="col-hecha">
+                    <h3>Hecha <span id="cont-hecha">0</span></h3>
+                    <div class="lista" id="lista-hecha"></div>
+                </article>
+            </div>
+
+            <div id="papelera">Papelera: suelta aquí una tarjeta para eliminarla</div>
+        </section>
+
+        <!-- ===== 3.6 ESTADÍSTICAS ===== -->
+        <section id="estadisticas">
+            <h2>Estadísticas</h2>
+            <div id="panel-datos">
+                <article class="dato">
+                    <h3>Total de tareas</h3>
+                    <p id="est-total">0</p>
+                </article>
+
+                <article class="dato">
+                    <h3>Tareas por estado</h3>
+                    <ul id="est-estados"></ul>
+                </article>
+
+                <article class="dato">
+                    <h3>Horas</h3>
+                    <p>Total: <span id="est-horas-total">0</span></p>
+                    <p>Media: <span id="est-horas-media">0.00</span></p>
+                </article>
+
+                <article class="dato">
+                    <h3>Etiqueta más usada</h3>
+                    <p id="est-etiqueta">-</p>
+                </article>
+
+                <article class="dato">
+                    <h3>Responsable con más tareas</h3>
+                    <p id="est-responsable">-</p>
+                </article>
+
+                <article class="dato">
+                    <h3>¿Hay tareas vencidas sin terminar?</h3>
+                    <p id="est-vencidas">-</p>
+                </article>
+
+                <article class="dato">
+                    <h3>¿Todas tienen etiqueta?</h3>
+                    <p id="est-etiquetadas">-</p>
+                </article>
+
+                <article class="dato">
+                    <h3>3 más urgentes</h3>
+                    <ul id="est-urgentes"></ul>
+                </article>
+
+                <article class="dato">
+                    <h3>Dominios de email</h3>
+                    <ul id="est-dominios"></ul>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        Práctica de examen · Gestor de Tareas del Equipo
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva tarea</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Archivos JS que debes crear tú: -->
+    <script src="../js/validaciones.js"></script>
+    <script src="../js/formulario.js" defer></script>
+</head>
+<body>
+    <main id="contenedor-alta">
+        <h1>Alta de nueva tarea</h1>
+
+        <form id="form-alta" novalidate>
+
+            <div class="campo">
+                <label for="titulo">Título:</label>
+                <input type="text" id="titulo" placeholder="Ej: Diseñar logotipo">
+            </div>
+
+            <div class="campo">
+                <label for="responsable">Responsable (nombre y apellidos):</label>
+                <input type="text" id="responsable" placeholder="Ej: María José López Pérez">
+            </div>
+
+            <div class="campo">
+                <label for="email">Email:</label>
+                <input type="text" id="email" placeholder="Ej: ana@correo.es">
+            </div>
+
+            <div class="campo">
+                <label for="telefono">Teléfono:</label>
+                <input type="text" id="telefono" placeholder="Ej: 612 345 678">
+            </div>
+
+            <div class="campo">
+                <label for="limite">Fecha límite:</label>
+                <input type="text" id="limite" placeholder="dd/mm/aaaa">
+            </div>
+
+            <fieldset id="grupo-prioridad">
+                <legend>Prioridad</legend>
+                <label><input type="radio" name="prioridad" id="prio-alta" value="alta"> Alta</label>
+                <label><input type="radio" name="prioridad" id="prio-media" value="media"> Media</label>
+                <label><input type="radio" name="prioridad" id="prio-baja" value="baja"> Baja</label>
+            </fieldset>
+
+            <fieldset id="grupo-etiquetas">
+                <legend>Etiquetas (de 1 a 3)</legend>
+                <label><input type="checkbox" name="etiqueta" value="frontend"> frontend</label>
+                <label><input type="checkbox" name="etiqueta" value="backend"> backend</label>
+                <label><input type="checkbox" name="etiqueta" value="diseño"> diseño</label>
+                <label><input type="checkbox" name="etiqueta" value="testing"> testing</label>
+                <label><input type="checkbox" name="etiqueta" value="docs"> docs</label>
+                <label><input type="checkbox" name="etiqueta" value="devops"> devops</label>
+            </fieldset>
+
+            <div class="campo">
+                <label for="horas">Horas estimadas (1 a 200):</label>
+                <input type="text" id="horas" placeholder="Ej: 12">
+            </div>
+
+            <div class="acciones">
+                <button type="submit" id="btn-alta">Dar de alta</button>
+                <button type="reset" id="btn-borrar">Borrar datos</button>
+                <button type="button" id="btn-cerrar">Cerrar ventana</button>
+            </div>
+
+            <p id="mensaje-alta" class="oculto"></p>
+        </form>
+    </main>
+</body>
+</html>
