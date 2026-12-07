@@ -4,7 +4,7 @@
 // Las fechas están pensadas para "hoy" = 7 de diciembre de 2026 (los días
 // restantes y las tareas vencidas cambiarán con la fecha real).
 
-export const tareas = [
+export const data = [
     {
         id: "TAR-0001",
         titulo: "Diseñar logotipo",
